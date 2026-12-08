@@ -402,9 +402,9 @@
   #tab-past .p-yr:hover{color:var(--text)}
   #tab-past .p-yr[aria-pressed="true"]{color:var(--soft); border-bottom-color:var(--gold)}
   #tab-past .p-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
-  #tab-past .p-chip{display:inline-flex; align-items:center; justify-content:center; width:88px; height:50px; padding:6px 8px; border-radius:10px; border:2px solid transparent; background:#fff; cursor:pointer; transition:transform .15s, opacity .15s, border-color .15s, box-shadow .15s}
-  #tab-past .p-chip:hover{transform:translateY(-2px); box-shadow:0 4px 14px rgba(0,0,0,.35)}
-  #tab-past .p-chip[aria-pressed="true"]{border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,.35)}
+  #tab-past .p-chip{display:inline-flex; align-items:center; justify-content:center; width:88px; height:50px; padding:6px 8px; border-radius:10px; border:1px solid transparent; background:transparent; cursor:pointer; transition:transform .15s, opacity .15s, border-color .15s, box-shadow .15s}
+  #tab-past .p-chip:hover{transform:translateY(-2px)}
+  #tab-past .p-chip[aria-pressed="true"]{border-color:var(--gold); background:rgba(212,175,55,.08)}
   #tab-past .p-chips.has-sel .p-chip[aria-pressed="false"]{opacity:.45}
   #tab-past .p-chips.has-sel .p-chip[aria-pressed="false"]:hover{opacity:1}
   #tab-past .p-search{width:min(420px,100%); font:500 13.5px 'Manrope',system-ui,sans-serif; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 11px}
@@ -422,9 +422,6 @@
   #tab-past .p-logo img{width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; display:block}
   #tab-past .p-logo.in-head{width:170px; height:80px}
   #tab-past .p-logo.in-chip{width:100%; height:100%; justify-content:center}
-  #tab-past .p-logo.in-chip.cheerios img{filter:brightness(0)}
-  #tab-past .p-logo.plate{background:#fff; border-radius:8px; padding:6px 10px; box-sizing:border-box}
-  #tab-past .p-logo.on-card.plate{filter:none; padding:3px 5px}
   #tab-past .p-logo.on-card{position:absolute; top:10px; right:10px; width:64px; height:40px; justify-content:flex-end; filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(0,0,0,.55))}
   #tab-past .p-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:20px 18px}
   #tab-past .p-card{background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; min-width:0}
@@ -685,8 +682,7 @@
   const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
   // Several brands can share one episode; count each episode's audience once in totals.
   const uimp = cs => { const m = new Map(); cs.forEach(c => (c.ek || []).forEach(([k, v]) => m.set(k, v))); return [...m.values()].reduce((a, b) => a + b, 0); };
-  const PLATE = new Set(['Oui by Yoplait', 'Count Chocula', 'Raisin Nut Bran', 'Kix']);
-  const logo = (b, cls) => LOGOS[b] ? `<span class="p-logo ${cls}${PLATE.has(b) && cls !== 'in-chip' ? ' plate' : ''}${b === 'Cheerios' ? ' cheerios' : ''}"><img src="${LOGOS[b]}" alt="${esc(b)} logo"></span>` : '';
+  const logo = (b, cls) => LOGOS[b] ? `<span class="p-logo ${cls}"><img src="${LOGOS[b]}" alt="${esc(b)} logo"></span>` : '';
   const years = [...new Set(CARDS.map(c => c.y))].sort();
   const brandCount = {}; CARDS.forEach(c => brandCount[c.b] = (brandCount[c.b] || 0) + c.c);
   const brands = Object.keys(brandCount).sort((a,b) => brandCount[b] - brandCount[a]);
