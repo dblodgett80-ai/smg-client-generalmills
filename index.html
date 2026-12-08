@@ -454,6 +454,7 @@
   #tab-past .p-sx{font-size:11.5px; line-height:1.45; color:var(--dim)}
   #tab-past .p-empty{padding:48px 0; color:var(--dim); font-size:14px; text-align:center}
   @media (max-width:480px){ #tab-past .p-stat b{font-size:32px} #tab-past .p-stats{gap:14px 28px} #tab-past .p-yr{font-size:18px; padding:4px 8px 6px} #tab-past .p-yr[data-y="all"]{flex-basis:100%} #tab-past .p-logo.in-head{width:130px; height:60px} }
+  #tab-past .p-logo img[src$="count.png"]{filter:drop-shadow(0 0 1px rgba(255,240,225,.9)) drop-shadow(0 0 1px rgba(255,240,225,.6))}
 </style>
 
 <header class="masthead">
@@ -670,7 +671,7 @@
 <script>
 (function(){
   const CARDS = JSON.parse(document.getElementById('past-data').textContent);
-  const LOGOS = {"Cheerios": "assets/logos/cheerios.png", "Cocoa Puffs": "assets/logos/cocoa.png", "Cinnamon Toast Crunch": "assets/logos/ctc.png", "Golden Grahams": "assets/logos/golden.png", "Lucky Charms": "assets/logos/lucky.png", "Trix": "assets/logos/trix.png", "Chex": "assets/logos/chex.png", "Pillsbury": "assets/logos/pillsbury.png", "Reese's Puffs": "assets/logos/reesespuffs.png", "Kix": "assets/logos/kix.png", "Old El Paso": "assets/logos/oldelpaso.png", "Oui by Yoplait": "assets/logos/oui.png", "Gushers and Fruit by the Foot": "assets/logos/gushers.svg", "Bugles": "assets/logos/bugles.svg", "Count Chocula": "assets/logos/count.svg", "Raisin Nut Bran": "assets/logos/rnb.svg"};
+  const LOGOS = {"Cheerios": "assets/logos/cheerios.png", "Cocoa Puffs": "assets/logos/cocoa.png", "Cinnamon Toast Crunch": "assets/logos/ctc.png", "Golden Grahams": "assets/logos/golden.png", "Lucky Charms": "assets/logos/lucky.png", "Trix": "assets/logos/trix.png", "Chex": "assets/logos/chex.png", "Pillsbury": "assets/logos/pillsbury.png", "Reese's Puffs": "assets/logos/reesespuffs.png", "Kix": "assets/logos/kix.png", "Old El Paso": "assets/logos/oldelpaso.png", "Oui by Yoplait": "assets/logos/oui.png", "Gushers and Fruit by the Foot": "assets/logos/gushers.svg", "Bugles": "assets/logos/bugles.svg", "Count Chocula": "assets/logos/count.png", "Raisin Nut Bran": "assets/logos/rnb.svg"};
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
