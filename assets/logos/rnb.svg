@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90"><text x="110" y="58" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="26" fill="#e9b48f">Raisin Nut Bran</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150">
+  <defs><clipPath id="c"><rect x="20" y="15" width="140" height="120" rx="14"/></clipPath></defs>
+  <g transform="rotate(-8 90 75)">
+    <g clip-path="url(#c)">
+      <rect x="20" y="15" width="140" height="41" fill="#4a3a92"/>
+      <rect x="20" y="56" width="140" height="39" fill="#c9442c"/>
+      <rect x="20" y="95" width="140" height="40" fill="#5b3321"/>
+    </g>
+    <g fill="#fff" font-family="'Arial Rounded MT Bold','Helvetica Neue',Arial,sans-serif" font-weight="700" text-anchor="middle">
+      <text x="90" y="47" font-size="30">Raisin</text>
+      <text x="90" y="87" font-size="30">Nut</text>
+      <text x="90" y="126" font-size="30">Bran</text>
+    </g>
+  </g>
+</svg>
